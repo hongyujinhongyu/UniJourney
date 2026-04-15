@@ -1,0 +1,20 @@
+# Stage 1: Understanding Tasks
+# Train the understanding expert (VLM fine-tuning) on scene understanding QA.
+
+_base_: "default.yaml"
+
+stage: 1
+stage_name: "understanding"
+
+# Stage 1 uses a lower learning rate for VLM fine-tuning
+lr: 1.0e-5
+epochs: 30
+batch_size: 4
+
+# Only understanding tasks are active in stage 1
+tasks:
+  - "small_object"
+  - "accident_prediction"
+  - "accident_relationship"
+
+experiment_name: "uniugp_stage1_understanding"

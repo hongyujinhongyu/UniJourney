@@ -1,0 +1,18 @@
+# Stage 2: Planning + Generation
+# Train trajectory prediction and future frame generation jointly.
+
+_base_: "default.yaml"
+
+stage: 2
+stage_name: "planning_generation"
+
+# Stage 2 uses a higher learning rate for planning/generation training
+lr: 1.0e-4
+epochs: 40
+batch_size: 4
+
+# Only planning tasks are active in stage 2
+tasks:
+  - "trajectory_planning"
+
+experiment_name: "uniugp_stage2_planning"

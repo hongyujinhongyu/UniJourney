@@ -1,0 +1,72 @@
+[
+  {
+    "id": "und_small_001",
+    "task": "small_object",
+    "question": "Are there small long-tailed objects in the driving video?",
+    "answer": "Yes",
+    "image": "data/samples/images/scene_001.jpg",
+    "label": true,
+    "source_dataset": "LaF",
+    "explanation": "A small traffic cone is visible on the right side of the road at approximately 30 meters ahead."
+  },
+  {
+    "id": "und_small_002",
+    "task": "small_object",
+    "question": "Any tiny long-tailed items in the driving clip?",
+    "answer": "No",
+    "image": "data/samples/images/scene_002.jpg",
+    "label": false,
+    "source_dataset": "StreetHazards",
+    "explanation": "The road ahead is clear with no small long-tailed objects detected."
+  },
+  {
+    "id": "und_acc_pred_001",
+    "task": "accident_prediction",
+    "question": "Could a traffic accident occur here?",
+    "answer": "Yes",
+    "image": "data/samples/images/scene_003.jpg",
+    "label": true,
+    "source_dataset": "DADA2000",
+    "timestamp_abnormal": 2.5,
+    "explanation": "A pedestrian is crossing unexpectedly from the left side, creating a high-risk collision scenario."
+  },
+  {
+    "id": "und_acc_pred_002",
+    "task": "accident_prediction",
+    "question": "Has an abnormal accident occurred here?",
+    "answer": "No",
+    "image": "data/samples/images/scene_004.jpg",
+    "label": false,
+    "source_dataset": "AADV",
+    "timestamp_abnormal": null,
+    "explanation": "Normal traffic flow with no abnormal events detected."
+  },
+  {
+    "id": "und_acc_rel_001",
+    "task": "accident_relationship",
+    "question": "Which of the following describes the current situation? A. A pedestrian suddenly crosses the road, B. A vehicle runs a red light, C. Normal traffic flow, D. Road construction ahead",
+    "answer": "A",
+    "correct_answer_text": "A pedestrian suddenly crosses the road",
+    "options": {
+      "A": "A pedestrian suddenly crosses the road",
+      "B": "A vehicle runs a red light",
+      "C": "Normal traffic flow",
+      "D": "Road construction ahead"
+    },
+    "image": "data/samples/images/scene_005.jpg",
+    "source_dataset": "DADA2000"
+  },
+  {
+    "id": "und_acc_rel_002",
+    "task": "accident_relationship",
+    "question": "Which of the following describes the current situation? A. Debris on road, B. Normal driving",
+    "answer": "A",
+    "correct_answer_text": "Debris on road",
+    "options": {
+      "A": "Debris on road",
+      "B": "Normal driving"
+    },
+    "image": "data/samples/images/scene_006.jpg",
+    "source_dataset": "SOM"
+  }
+]

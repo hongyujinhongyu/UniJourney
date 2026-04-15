@@ -1,0 +1,59 @@
+# UniUGP Default Configuration
+# Base hyperparameters matching UniUGPConfig defaults plus training params.
+
+# Vision encoder
+vision_out_dim: 256
+image_size: 224
+
+# Understanding expert
+understanding_model_name: "Qwen/Qwen2-VL-7B-Instruct"
+understanding_projector_dim: 2048
+understanding_lora_rank: 16
+understanding_lora_alpha: 32
+
+# Planning expert
+planning_d_model: 256
+planning_n_heads: 8
+planning_n_layers: 4
+planning_n_modes: 4
+planning_horizon: 20
+planning_waypoint_dim: 2
+planning_d_cond: 256
+
+# Generation expert
+generation_latent_channels: 64
+generation_base_channels: 64
+generation_d_model: 256
+generation_n_layers: 4
+generation_n_heads: 8
+generation_n_future: 20
+generation_context_dim: 256
+
+# Training parameters
+lr: 1.0e-4
+weight_decay: 0.01
+adam_beta1: 0.9
+adam_beta2: 0.999
+adam_eps: 1.0e-8
+max_grad_norm: 1.0
+batch_size: 8
+num_workers: 4
+epochs: 50
+warmup_ratio: 0.1
+lr_scheduler: "cosine"
+seed: 42
+
+# Data
+data_root: "data"
+train_jsonl: "data/samples/unified_train_samples.jsonl"
+image_size: 224
+max_seq_length: 2048
+
+# Logging
+log_interval: 10
+save_interval: 5
+output_dir: "outputs"
+experiment_name: "uniugp"
+
+# Device
+device: "auto"  # auto -> cuda if available, else mps, else cpu

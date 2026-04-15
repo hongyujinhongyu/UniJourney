@@ -1,0 +1,23 @@
+# Stage 4: Joint Fine-Tuning
+# End-to-end fine-tuning of all experts.
+
+_base_: "default.yaml"
+
+stage: 4
+stage_name: "joint"
+
+# Stage 4 uses a moderate learning rate for joint fine-tuning
+lr: 1.0e-5
+epochs: 10
+batch_size: 2
+
+# All tasks are active in stage 4
+tasks:
+  - "small_object"
+  - "accident_prediction"
+  - "accident_relationship"
+  - "trajectory_planning"
+  - "causal_cot"
+  - "instruction_following"
+
+experiment_name: "uniugp_stage4_joint"

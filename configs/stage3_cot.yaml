@@ -1,0 +1,18 @@
+# Stage 3: Chain-of-Thought Reasoning
+# Train understanding conditioned on planning outputs.
+
+_base_: "default.yaml"
+
+stage: 3
+stage_name: "cot"
+
+# Stage 3 uses a lower learning rate for CoT fine-tuning
+lr: 5.0e-6
+epochs: 20
+batch_size: 4
+
+# Only CoT tasks are active in stage 3
+tasks:
+  - "causal_cot"
+
+experiment_name: "uniugp_stage3_cot"
